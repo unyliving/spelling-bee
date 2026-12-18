@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2026-2027 Spelling Bee Written Tester (v3)</title>
+  <title>2026-2027 Spelling Bee Tester & Practice (v5)</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -15,47 +15,77 @@
       --muted: #5d6d7e;
       --border: #d5d8dc;
       --success: #27ae60;
+      --success-bg: #eefaf2;
       --danger: #c0392b;
+      --danger-bg: #fdf0ef;
       --soft: #eef2f6;
       --warning-bg: #fef9e7;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 24px 16px;
+      padding: 20px 16px 40px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
     }
     .container {
-      max-width: 780px;
+      max-width: 980px;
       margin: 0 auto;
     }
     .header {
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .header h1 {
-      margin: 0 0 6px 0;
-      font-size: 1.85rem;
+      margin: 0 0 4px 0;
+      font-size: 1.8rem;
       color: var(--primary);
     }
     .header p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
+
+    /* Mode Switcher Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+      background: #e3e8ee;
+      padding: 5px;
+      border-radius: 12px;
+    }
+    .mode-tab {
+      border: none;
+      background: transparent;
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mode-tab.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
     .card {
       background: var(--card);
       border-radius: 14px;
-      padding: 24px;
+      padding: 22px;
       box-shadow: 0 4px 16px rgba(0,0,0,0.06);
       border: 1px solid #e5e8eb;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .section-title {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: var(--primary);
       margin: 0 0 12px 0;
@@ -64,17 +94,17 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .level-btn {
       border: 2px solid var(--border);
       background: #fff;
       border-radius: 10px;
-      padding: 12px 10px;
+      padding: 10px 8px;
       cursor: pointer;
       text-align: center;
       transition: all 0.15s ease;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: var(--text);
     }
     .level-btn:hover {
@@ -88,17 +118,17 @@
     }
     .level-btn .count {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       opacity: 0.85;
       margin-top: 2px;
     }
     .controls-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       padding: 12px 14px;
       background: var(--soft);
       border-radius: 10px;
@@ -107,13 +137,13 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
     select, input[type="number"], input[type="text"] {
       padding: 6px 10px;
       border-radius: 6px;
       border: 1px solid var(--border);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       background: #fff;
     }
     .mode-bar {
@@ -126,7 +156,7 @@
       background: var(--warning-bg);
       border: 1px solid #f5e1a4;
       border-radius: 10px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
     .btn {
       display: inline-flex;
@@ -135,8 +165,8 @@
       gap: 6px;
       border: none;
       border-radius: 8px;
-      padding: 12px 18px;
-      font-size: 1rem;
+      padding: 11px 16px;
+      font-size: 0.96rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -157,9 +187,168 @@
     .btn-outline:hover:not(:disabled) { border-color: var(--primary); background: var(--soft); }
     .btn-success { background: var(--success); color: #fff; }
     .btn-success:hover:not(:disabled) { background: #219150; }
-    .btn-sm { padding: 7px 12px; font-size: 0.85rem; }
-    .btn-lg { width: 100%; padding: 14px; font-size: 1.05rem; }
+    .btn-sm { padding: 6px 11px; font-size: 0.83rem; }
+    .btn-lg { width: 100%; padding: 13px; font-size: 1.05rem; }
     .hidden { display: none !important; }
+
+    /* Practice Grid View */
+    .practice-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill-btn {
+      padding: 5px 11px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 10px;
+    }
+    .word-card {
+      background: #fff;
+      border: 2px solid #e1e5ea;
+      border-radius: 11px;
+      overflow: hidden;
+      transition: box-shadow 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .word-card.status-missed {
+      border-color: #e6b0aa;
+      background: var(--danger-bg);
+    }
+    .word-card.status-ok {
+      border-color: #a9dfbf;
+      background: var(--success-bg);
+    }
+    .word-card.speaking {
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.35);
+    }
+
+    /* Upper area: click to hear ONLY */
+    .wc-speak-area {
+      border: none;
+      background: transparent;
+      width: 100%;
+      padding: 10px 11px 8px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      user-select: none;
+    }
+    .wc-speak-area:hover {
+      background: rgba(212, 160, 23, 0.08);
+    }
+    .wc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .wc-word {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      word-break: break-word;
+    }
+    .wc-audio {
+      font-size: 0.9rem;
+      opacity: 0.72;
+      flex-shrink: 0;
+    }
+    .wc-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      gap: 4px;
+    }
+    .wc-stats {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 600;
+    }
+    .wc-stats .miss-cnt { color: var(--danger); }
+    .wc-stats .ok-cnt { color: var(--success); }
+    .dots {
+      display: inline-flex;
+      gap: 2px;
+      align-items: center;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #d0d7de;
+      display: inline-block;
+    }
+    .dot.ok { background: var(--success); }
+    .dot.miss { background: var(--danger); }
+    .wc-level-tag {
+      font-size: 0.67rem;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: rgba(44,62,80,0.08);
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Lower area: manual O / X / Undo buttons */
+    .wc-grade-bar {
+      display: flex;
+      border-top: 1px solid rgba(0,0,0,0.08);
+      background: rgba(255,255,255,0.65);
+    }
+    .grade-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 6px 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .grade-btn + .grade-btn {
+      border-left: 1px solid rgba(0,0,0,0.08);
+    }
+    .grade-ok { color: var(--success); }
+    .grade-ok:hover { background: rgba(39, 174, 96, 0.14); }
+    .grade-miss { color: var(--danger); }
+    .grade-miss:hover { background: rgba(192, 57, 43, 0.14); }
+    .grade-undo {
+      flex: 0 0 34px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .grade-undo:hover:not(:disabled) { background: rgba(44, 62, 80, 0.1); color: var(--primary); }
+    .grade-undo:disabled { opacity: 0.3; cursor: not-allowed; }
 
     /* Progress Stats Box */
     .stats-grid {
@@ -175,12 +364,12 @@
       text-align: center;
     }
     .stat-num {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 800;
       color: var(--primary);
     }
     .stat-label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -195,54 +384,26 @@
     }
 
     /* Detailed History Table */
-    .history-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 14px;
-      margin-bottom: 10px;
-    }
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .pill-btn {
-      padding: 5px 11px;
-      border-radius: 99px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .pill-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
     .history-table-wrap {
       max-height: 360px;
       overflow-y: auto;
       border: 1px solid #e5e8eb;
       border-radius: 10px;
+      margin-top: 10px;
     }
     table.data-table {
       width: 100%;
       border-collapse: collapse;
     }
     table.data-table th, table.data-table td {
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-bottom: 1px solid #e5e8eb;
       text-align: left;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
     table.data-table th {
       background: var(--soft);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
       text-transform: uppercase;
       position: sticky;
@@ -307,19 +468,19 @@
       border-top: 1px solid #e5e8eb;
     }
     .status-pill {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
     /* Results View */
     .answer-word {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 700;
       color: var(--primary);
       letter-spacing: 0.02em;
     }
     .answer-meta {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
     .check-missed {
@@ -339,18 +500,10 @@
       display: inline-block;
       padding: 2px 8px;
       border-radius: 99px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       background: #e8eef5;
       color: var(--primary);
-    }
-    .badge-miss {
-      background: #fadbd8;
-      color: var(--danger);
-    }
-    .badge-master {
-      background: #d4efdf;
-      color: var(--success);
     }
     .badge-unseen {
       background: #f2f4f4;
@@ -361,57 +514,66 @@
 <body>
   <div class="container">
     <div class="header">
-      <h1>🐝 Spelling Bee Written Tester</h1>
-      <p>2026–2027 School Spelling Bee Study List (450 Words) · Live Word History & Smart Review</p>
+      <h1>🐝 Spelling Bee Tester & Practice</h1>
+      <p>2026–2027 School Spelling Bee Study List (450 Words) · Separate Test & Practice Records</p>
     </div>
 
-    <!-- Setup Screen -->
+    <!-- Top Mode Switcher -->
+    <div id="topModeTabs" class="mode-tabs">
+      <button class="mode-tab active" data-appmode="test">✍️ 시험 모드 (Test Mode)</button>
+      <button class="mode-tab" data-appmode="practice">📖 연습 모드 (Practice Grid)</button>
+    </div>
+
+    <!-- Shared Voice & Level Selector Card (visible on Setup & Practice) -->
+    <div id="sharedControls" class="card">
+      <div class="section-title">1. Select Level</div>
+      <div class="level-grid">
+        <button class="level-btn active" data-level="One Bee">
+          <strong>One Bee</strong>
+          <span class="count" id="cnt-One Bee">150 words</span>
+        </button>
+        <button class="level-btn" data-level="Two Bee">
+          <strong>Two Bee</strong>
+          <span class="count" id="cnt-Two Bee">150 words</span>
+        </button>
+        <button class="level-btn" data-level="Three Bee">
+          <strong>Three Bee</strong>
+          <span class="count" id="cnt-Three Bee">150 words</span>
+        </button>
+        <button class="level-btn" data-level="All">
+          <strong>All Levels</strong>
+          <span class="count" id="cnt-All">450 words</span>
+        </button>
+      </div>
+
+      <div class="controls-row" style="margin-bottom:0;">
+        <div class="control-group">
+          <label for="voiceSelect">Voice:</label>
+          <select id="voiceSelect"></select>
+        </div>
+        <div class="control-group">
+          <label for="rateSelect">Speed:</label>
+          <select id="rateSelect">
+            <option value="0.7">Slow (0.7x)</option>
+            <option value="0.85" selected>Clear (0.85x)</option>
+            <option value="1.0">Normal (1.0x)</option>
+          </select>
+        </div>
+        <div class="control-group test-only-ctrl">
+          <label for="batchSize">Words/set:</label>
+          <input id="batchSize" type="number" min="1" max="50" value="10" style="width:64px;">
+        </div>
+        <div class="control-group test-only-ctrl">
+          <label for="autoInterval">Auto-pause (sec):</label>
+          <input id="autoInterval" type="number" min="3" max="60" value="8" style="width:64px;">
+        </div>
+      </div>
+    </div>
+
+    <!-- TEST MODE: Setup Screen -->
     <div id="setupScreen">
       <div class="card">
-        <div class="section-title">1. Select Level</div>
-        <div class="level-grid">
-          <button class="level-btn active" data-level="One Bee">
-            <strong>One Bee</strong>
-            <span class="count" id="cnt-One Bee">150 words</span>
-          </button>
-          <button class="level-btn" data-level="Two Bee">
-            <strong>Two Bee</strong>
-            <span class="count" id="cnt-Two Bee">150 words</span>
-          </button>
-          <button class="level-btn" data-level="Three Bee">
-            <strong>Three Bee</strong>
-            <span class="count" id="cnt-Three Bee">150 words</span>
-          </button>
-          <button class="level-btn" data-level="All">
-            <strong>All Levels</strong>
-            <span class="count" id="cnt-All">450 words</span>
-          </button>
-        </div>
-
-        <div class="section-title">2. Voice & Reading Settings</div>
-        <div class="controls-row">
-          <div class="control-group">
-            <label for="voiceSelect">Voice:</label>
-            <select id="voiceSelect"></select>
-          </div>
-          <div class="control-group">
-            <label for="rateSelect">Speed:</label>
-            <select id="rateSelect">
-              <option value="0.7">Slow (0.7x)</option>
-              <option value="0.85" selected>Clear (0.85x)</option>
-              <option value="1.0">Normal (1.0x)</option>
-            </select>
-          </div>
-          <div class="control-group">
-            <label for="batchSize">Words/set:</label>
-            <input id="batchSize" type="number" min="1" max="50" value="10" style="width:64px;">
-          </div>
-          <div class="control-group">
-            <label for="autoInterval">Auto-pause (sec):</label>
-            <input id="autoInterval" type="number" min="3" max="60" value="8" style="width:64px;">
-          </div>
-        </div>
-
+        <div class="section-title">2. Test Settings</div>
         <div class="mode-bar">
           <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
             <input type="radio" name="practiceMode" value="smart" checked>
@@ -434,14 +596,14 @@
       <!-- Progress Summary & Word-by-Word History Card -->
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-          <div class="section-title" style="margin:0;">📊 Progress & Word History</div>
+          <div class="section-title" style="margin:0;">📊 Test Progress & Word History (시험 기록)</div>
           <button id="toggleHistoryBtn" class="btn btn-outline btn-sm">▼ Show Word-by-Word Log</button>
         </div>
 
         <div class="stats-grid">
           <div class="stat-box">
             <div class="stat-num" id="statPracticed">0</div>
-            <div class="stat-label">Words Practiced</div>
+            <div class="stat-label">Words Tested</div>
           </div>
           <div class="stat-box">
             <div class="stat-num" id="statMastered" style="color:var(--success);">0</div>
@@ -453,18 +615,18 @@
           </div>
           <div class="stat-box">
             <div class="stat-num" id="statAccuracy">-</div>
-            <div class="stat-label">Overall Accuracy</div>
+            <div class="stat-label">Test Accuracy</div>
           </div>
         </div>
 
         <div id="historyPanel" class="hidden">
-          <div class="history-toolbar">
+          <div class="practice-toolbar">
             <div class="filter-pills">
-              <button class="pill-btn active" data-filter="tested">Tested Only</button>
-              <button class="pill-btn" data-filter="missed">Missed (Last/Any)</button>
-              <button class="pill-btn" data-filter="mastered">Mastered</button>
-              <button class="pill-btn" data-filter="unseen">Unseen</button>
-              <button class="pill-btn" data-filter="all">All Words</button>
+              <button class="pill-btn history-pill active" data-filter="tested">Tested Only</button>
+              <button class="pill-btn history-pill" data-filter="missed">Missed (Recent 5 / Last)</button>
+              <button class="pill-btn history-pill" data-filter="mastered">Mastered</button>
+              <button class="pill-btn history-pill" data-filter="unseen">Unseen</button>
+              <button class="pill-btn history-pill" data-filter="all">All Words</button>
             </div>
             <input id="historySearch" type="text" placeholder="Search word..." style="width:160px;">
           </div>
@@ -476,9 +638,8 @@
                   <th>Word</th>
                   <th>Level</th>
                   <th style="text-align:center;">Tried</th>
-                  <th style="text-align:center;">Right</th>
-                  <th style="text-align:center;">Wrong</th>
-                  <th>Last Result</th>
+                  <th style="text-align:center;">Recent 5 Miss</th>
+                  <th>Recent 5</th>
                   <th>Last Tested</th>
                 </tr>
               </thead>
@@ -489,18 +650,79 @@
 
         <div class="backup-row">
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button id="exportBtn" class="btn btn-outline btn-sm">⬇ Export JSON</button>
+            <button id="exportBtn" class="btn btn-outline btn-sm">⬇ Export JSON (Test + Practice)</button>
             <label class="btn btn-outline btn-sm" style="margin:0;">
               ⬆ Import JSON
               <input id="importInput" type="file" accept=".json" class="hidden">
             </label>
           </div>
-          <button id="resetProgressBtn" class="btn btn-outline btn-sm" style="color:var(--danger);">Reset All Progress</button>
+          <button id="resetProgressBtn" class="btn btn-outline btn-sm" style="color:var(--danger);">Reset Test Progress</button>
         </div>
       </div>
     </div>
 
-    <!-- Test Screen -->
+    <!-- PRACTICE MODE: Grid Screen -->
+    <div id="practiceScreen" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div class="section-title" style="margin:0;">📖 연습 모드 — 위 클릭: 발음만 / 아래 O·X: 원할 때만 연습 기록</div>
+        <span id="practiceCountBadge" class="badge"></span>
+      </div>
+
+      <div class="stats-grid" style="margin-bottom:12px;">
+        <div class="stat-box">
+          <div class="stat-num" id="pStatPracticed">0</div>
+          <div class="stat-label">연습한 단어</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="pStatOk" style="color:var(--success);">0</div>
+          <div class="stat-label">최근 5회 무오답</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="pStatMissed" style="color:var(--danger);">0</div>
+          <div class="stat-label">최근 5회 오답 있음</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="pStatAccuracy">-</div>
+          <div class="stat-label">연습 정답률</div>
+        </div>
+      </div>
+
+      <div class="practice-toolbar">
+        <div class="filter-pills">
+          <button class="pill-btn practice-pill active" data-pfilter="all">All</button>
+          <button class="pill-btn practice-pill" data-pfilter="missedRecent">최근 5회 오답 있음</button>
+          <button class="pill-btn practice-pill" data-pfilter="tested">연습한 단어만</button>
+          <button class="pill-btn practice-pill" data-pfilter="unseen">안 해본 단어</button>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <select id="practiceSort">
+            <option value="order">기본 번호순</option>
+            <option value="missDesc">최근 5회 오답 많은 순</option>
+            <option value="alpha">알파벳순</option>
+          </select>
+          <input id="practiceSearch" type="text" placeholder="Search word..." style="width:150px;">
+        </div>
+      </div>
+
+      <div style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">
+        ※ 연습 모드 기록은 <strong>시험 모드와 완전히 분리</strong>되어 저장됩니다. · <span style="color:var(--danger); font-weight:700;">●</span> 오답 · <span style="color:var(--success); font-weight:700;">●</span> 정답 (최근 최대 5회) · <code>↩</code> 최근 1회 되돌리기
+      </div>
+
+      <div id="wordGrid" class="word-grid"></div>
+
+      <div class="backup-row" style="margin-top:16px;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="exportBtnPractice" class="btn btn-outline btn-sm">⬇ Export JSON (Test + Practice)</button>
+          <label class="btn btn-outline btn-sm" style="margin:0;">
+            ⬆ Import JSON
+            <input id="importInputPractice" type="file" accept=".json" class="hidden">
+          </label>
+        </div>
+        <button id="resetPracticeBtn" class="btn btn-outline btn-sm" style="color:var(--danger);">Reset Practice Progress</button>
+      </div>
+    </div>
+
+    <!-- TEST MODE: Active Test Screen -->
     <div id="testScreen" class="card hidden">
       <div class="progress-bar">
         <div id="progressFill" class="progress-fill"></div>
@@ -525,10 +747,10 @@
       </div>
     </div>
 
-    <!-- Results Screen -->
+    <!-- TEST MODE: Results Screen -->
     <div id="resultsScreen" class="card hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <div class="section-title" style="margin:0; font-size:1.25rem;">Answer Key & Save Progress</div>
+        <div class="section-title" style="margin:0; font-size:1.25rem;">Answer Key & Save Test Progress</div>
         <span id="resultSummary" class="badge"></span>
       </div>
       <p style="font-size:0.9rem; color:var(--muted); margin:6px 0 0 0;">
@@ -540,7 +762,7 @@
           <tr>
             <th style="width:45px;">#</th>
             <th>Word</th>
-            <th style="width:120px;">History</th>
+            <th style="width:140px;">Recent 5 / Total</th>
             <th style="width:70px; text-align:center;">Missed</th>
           </tr>
         </thead>
@@ -559,12 +781,16 @@
 
   <script>
     const ALL_WORDS = [{"no": 1, "level": "One Bee", "word": "ran", "alt": "", "notes": ""}, {"no": 2, "level": "One Bee", "word": "rod", "alt": "", "notes": ""}, {"no": 3, "level": "One Bee", "word": "shy", "alt": "", "notes": ""}, {"no": 4, "level": "One Bee", "word": "drink", "alt": "", "notes": ""}, {"no": 5, "level": "One Bee", "word": "mist", "alt": "", "notes": ""}, {"no": 6, "level": "One Bee", "word": "still", "alt": "", "notes": ""}, {"no": 7, "level": "One Bee", "word": "pump", "alt": "", "notes": ""}, {"no": 8, "level": "One Bee", "word": "sharp", "alt": "", "notes": ""}, {"no": 9, "level": "One Bee", "word": "rich", "alt": "", "notes": ""}, {"no": 10, "level": "One Bee", "word": "shoot", "alt": "", "notes": ""}, {"no": 11, "level": "One Bee", "word": "claws", "alt": "", "notes": ""}, {"no": 12, "level": "One Bee", "word": "winter", "alt": "", "notes": ""}, {"no": 13, "level": "One Bee", "word": "yellow", "alt": "", "notes": ""}, {"no": 14, "level": "One Bee", "word": "mouth", "alt": "", "notes": ""}, {"no": 15, "level": "One Bee", "word": "paper", "alt": "", "notes": ""}, {"no": 16, "level": "One Bee", "word": "inside", "alt": "", "notes": ""}, {"no": 17, "level": "One Bee", "word": "whale", "alt": "", "notes": ""}, {"no": 18, "level": "One Bee", "word": "lizard", "alt": "", "notes": ""}, {"no": 19, "level": "One Bee", "word": "nurse", "alt": "", "notes": ""}, {"no": 20, "level": "One Bee", "word": "wind", "alt": "", "notes": ""}, {"no": 21, "level": "One Bee", "word": "good", "alt": "", "notes": ""}, {"no": 22, "level": "One Bee", "word": "bunny", "alt": "", "notes": ""}, {"no": 23, "level": "One Bee", "word": "silly", "alt": "", "notes": ""}, {"no": 24, "level": "One Bee", "word": "stars", "alt": "", "notes": ""}, {"no": 25, "level": "One Bee", "word": "hello", "alt": "", "notes": ""}, {"no": 26, "level": "One Bee", "word": "shell", "alt": "", "notes": ""}, {"no": 27, "level": "One Bee", "word": "easy", "alt": "", "notes": ""}, {"no": 28, "level": "One Bee", "word": "shift", "alt": "", "notes": ""}, {"no": 29, "level": "One Bee", "word": "seal", "alt": "", "notes": ""}, {"no": 30, "level": "One Bee", "word": "crack", "alt": "", "notes": ""}, {"no": 31, "level": "One Bee", "word": "apple", "alt": "", "notes": ""}, {"no": 32, "level": "One Bee", "word": "shine", "alt": "", "notes": ""}, {"no": 33, "level": "One Bee", "word": "spray", "alt": "", "notes": ""}, {"no": 34, "level": "One Bee", "word": "rabbit", "alt": "", "notes": ""}, {"no": 35, "level": "One Bee", "word": "frozen", "alt": "", "notes": ""}, {"no": 36, "level": "One Bee", "word": "market", "alt": "", "notes": ""}, {"no": 37, "level": "One Bee", "word": "beware", "alt": "", "notes": ""}, {"no": 38, "level": "One Bee", "word": "wrong", "alt": "", "notes": ""}, {"no": 39, "level": "One Bee", "word": "leg", "alt": "", "notes": ""}, {"no": 40, "level": "One Bee", "word": "most", "alt": "", "notes": ""}, {"no": 41, "level": "One Bee", "word": "down", "alt": "", "notes": ""}, {"no": 42, "level": "One Bee", "word": "sick", "alt": "", "notes": ""}, {"no": 43, "level": "One Bee", "word": "truck", "alt": "", "notes": ""}, {"no": 44, "level": "One Bee", "word": "bush", "alt": "", "notes": ""}, {"no": 45, "level": "One Bee", "word": "yarn", "alt": "", "notes": ""}, {"no": 46, "level": "One Bee", "word": "body", "alt": "", "notes": ""}, {"no": 47, "level": "One Bee", "word": "heart", "alt": "", "notes": ""}, {"no": 48, "level": "One Bee", "word": "even", "alt": "", "notes": ""}, {"no": 49, "level": "One Bee", "word": "come", "alt": "", "notes": ""}, {"no": 50, "level": "One Bee", "word": "sound", "alt": "", "notes": ""}, {"no": 51, "level": "One Bee", "word": "chips", "alt": "", "notes": ""}, {"no": 52, "level": "One Bee", "word": "year", "alt": "", "notes": ""}, {"no": 53, "level": "One Bee", "word": "feed", "alt": "", "notes": ""}, {"no": 54, "level": "One Bee", "word": "speak", "alt": "", "notes": ""}, {"no": 55, "level": "One Bee", "word": "flock", "alt": "", "notes": ""}, {"no": 56, "level": "One Bee", "word": "sparkle", "alt": "", "notes": ""}, {"no": 57, "level": "One Bee", "word": "hopped", "alt": "", "notes": ""}, {"no": 58, "level": "One Bee", "word": "dirt", "alt": "", "notes": ""}, {"no": 59, "level": "One Bee", "word": "hurt", "alt": "", "notes": ""}, {"no": 60, "level": "One Bee", "word": "steps", "alt": "", "notes": ""}, {"no": 61, "level": "One Bee", "word": "path", "alt": "", "notes": ""}, {"no": 62, "level": "One Bee", "word": "fire", "alt": "", "notes": ""}, {"no": 63, "level": "One Bee", "word": "late", "alt": "", "notes": ""}, {"no": 64, "level": "One Bee", "word": "wings", "alt": "", "notes": ""}, {"no": 65, "level": "One Bee", "word": "house", "alt": "", "notes": ""}, {"no": 66, "level": "One Bee", "word": "tusk", "alt": "", "notes": ""}, {"no": 67, "level": "One Bee", "word": "dive", "alt": "", "notes": ""}, {"no": 68, "level": "One Bee", "word": "fine", "alt": "", "notes": ""}, {"no": 69, "level": "One Bee", "word": "mossy", "alt": "", "notes": ""}, {"no": 70, "level": "One Bee", "word": "beans", "alt": "", "notes": ""}, {"no": 71, "level": "One Bee", "word": "truth", "alt": "", "notes": ""}, {"no": 72, "level": "One Bee", "word": "tallest", "alt": "", "notes": ""}, {"no": 73, "level": "One Bee", "word": "cliffs", "alt": "", "notes": ""}, {"no": 74, "level": "One Bee", "word": "crunch", "alt": "", "notes": ""}, {"no": 75, "level": "One Bee", "word": "sweater", "alt": "", "notes": ""}, {"no": 76, "level": "One Bee", "word": "money", "alt": "", "notes": ""}, {"no": 77, "level": "One Bee", "word": "cabin", "alt": "", "notes": ""}, {"no": 78, "level": "One Bee", "word": "carve", "alt": "", "notes": ""}, {"no": 79, "level": "One Bee", "word": "earth", "alt": "", "notes": ""}, {"no": 80, "level": "One Bee", "word": "half", "alt": "", "notes": ""}, {"no": 81, "level": "One Bee", "word": "fear", "alt": "", "notes": ""}, {"no": 82, "level": "One Bee", "word": "riddle", "alt": "", "notes": ""}, {"no": 83, "level": "One Bee", "word": "illness", "alt": "", "notes": ""}, {"no": 84, "level": "One Bee", "word": "knit", "alt": "", "notes": ""}, {"no": 85, "level": "One Bee", "word": "total", "alt": "", "notes": ""}, {"no": 86, "level": "One Bee", "word": "finish", "alt": "", "notes": ""}, {"no": 87, "level": "One Bee", "word": "spiders", "alt": "", "notes": ""}, {"no": 88, "level": "One Bee", "word": "hospital", "alt": "", "notes": ""}, {"no": 89, "level": "One Bee", "word": "narrow", "alt": "", "notes": ""}, {"no": 90, "level": "One Bee", "word": "foolish", "alt": "", "notes": ""}, {"no": 91, "level": "One Bee", "word": "charming", "alt": "", "notes": ""}, {"no": 92, "level": "One Bee", "word": "beasts", "alt": "", "notes": ""}, {"no": 93, "level": "One Bee", "word": "smoothly", "alt": "", "notes": ""}, {"no": 94, "level": "One Bee", "word": "dangle", "alt": "", "notes": ""}, {"no": 95, "level": "One Bee", "word": "frazzled", "alt": "", "notes": ""}, {"no": 96, "level": "One Bee", "word": "darkness", "alt": "", "notes": ""}, {"no": 97, "level": "One Bee", "word": "shadows", "alt": "", "notes": ""}, {"no": 98, "level": "One Bee", "word": "friend", "alt": "", "notes": ""}, {"no": 99, "level": "One Bee", "word": "swift", "alt": "", "notes": ""}, {"no": 100, "level": "One Bee", "word": "thirsty", "alt": "", "notes": ""}, {"no": 101, "level": "One Bee", "word": "voice", "alt": "", "notes": ""}, {"no": 102, "level": "One Bee", "word": "lead", "alt": "", "notes": ""}, {"no": 103, "level": "One Bee", "word": "cloak", "alt": "", "notes": ""}, {"no": 104, "level": "One Bee", "word": "indoors", "alt": "", "notes": ""}, {"no": 105, "level": "One Bee", "word": "holiday", "alt": "", "notes": ""}, {"no": 106, "level": "One Bee", "word": "entire", "alt": "", "notes": ""}, {"no": 107, "level": "One Bee", "word": "mustard", "alt": "", "notes": ""}, {"no": 108, "level": "One Bee", "word": "medium", "alt": "", "notes": ""}, {"no": 109, "level": "One Bee", "word": "afraid", "alt": "", "notes": ""}, {"no": 110, "level": "One Bee", "word": "source", "alt": "", "notes": ""}, {"no": 111, "level": "One Bee", "word": "shivering", "alt": "", "notes": ""}, {"no": 112, "level": "One Bee", "word": "cottage", "alt": "", "notes": ""}, {"no": 113, "level": "One Bee", "word": "distance", "alt": "", "notes": ""}, {"no": 114, "level": "One Bee", "word": "bamboo", "alt": "", "notes": ""}, {"no": 115, "level": "One Bee", "word": "always", "alt": "", "notes": ""}, {"no": 116, "level": "One Bee", "word": "morning", "alt": "", "notes": ""}, {"no": 117, "level": "One Bee", "word": "lovely", "alt": "", "notes": ""}, {"no": 118, "level": "One Bee", "word": "grandfather", "alt": "", "notes": ""}, {"no": 119, "level": "One Bee", "word": "peer", "alt": "", "notes": ""}, {"no": 120, "level": "One Bee", "word": "peach", "alt": "", "notes": ""}, {"no": 121, "level": "One Bee", "word": "groan", "alt": "", "notes": ""}, {"no": 122, "level": "One Bee", "word": "parade", "alt": "", "notes": ""}, {"no": 123, "level": "One Bee", "word": "trouble", "alt": "", "notes": ""}, {"no": 124, "level": "One Bee", "word": "safety", "alt": "", "notes": ""}, {"no": 125, "level": "One Bee", "word": "library", "alt": "", "notes": ""}, {"no": 126, "level": "One Bee", "word": "company", "alt": "", "notes": ""}, {"no": 127, "level": "One Bee", "word": "pennies", "alt": "", "notes": ""}, {"no": 128, "level": "One Bee", "word": "remember", "alt": "", "notes": ""}, {"no": 129, "level": "One Bee", "word": "pearls", "alt": "", "notes": ""}, {"no": 130, "level": "One Bee", "word": "barge", "alt": "", "notes": ""}, {"no": 131, "level": "One Bee", "word": "humble", "alt": "", "notes": ""}, {"no": 132, "level": "One Bee", "word": "breeze", "alt": "", "notes": ""}, {"no": 133, "level": "One Bee", "word": "sprout", "alt": "", "notes": ""}, {"no": 134, "level": "One Bee", "word": "alive", "alt": "", "notes": ""}, {"no": 135, "level": "One Bee", "word": "return", "alt": "", "notes": ""}, {"no": 136, "level": "One Bee", "word": "footprints", "alt": "", "notes": ""}, {"no": 137, "level": "One Bee", "word": "gentle", "alt": "", "notes": ""}, {"no": 138, "level": "One Bee", "word": "pancakes", "alt": "", "notes": ""}, {"no": 139, "level": "One Bee", "word": "sloth", "alt": "", "notes": ""}, {"no": 140, "level": "One Bee", "word": "whistle", "alt": "", "notes": ""}, {"no": 141, "level": "One Bee", "word": "relax", "alt": "", "notes": ""}, {"no": 142, "level": "One Bee", "word": "stout", "alt": "", "notes": ""}, {"no": 143, "level": "One Bee", "word": "guide", "alt": "", "notes": ""}, {"no": 144, "level": "One Bee", "word": "ginger", "alt": "", "notes": ""}, {"no": 145, "level": "One Bee", "word": "hiking", "alt": "", "notes": ""}, {"no": 146, "level": "One Bee", "word": "result", "alt": "", "notes": ""}, {"no": 147, "level": "One Bee", "word": "tangy", "alt": "", "notes": ""}, {"no": 148, "level": "One Bee", "word": "grumpily", "alt": "", "notes": ""}, {"no": 149, "level": "One Bee", "word": "seventy", "alt": "", "notes": ""}, {"no": 150, "level": "One Bee", "word": "soared", "alt": "", "notes": ""}, {"no": 151, "level": "Two Bee", "word": "buttons", "alt": "", "notes": ""}, {"no": 152, "level": "Two Bee", "word": "clever", "alt": "", "notes": ""}, {"no": 153, "level": "Two Bee", "word": "invite", "alt": "", "notes": ""}, {"no": 154, "level": "Two Bee", "word": "carefully", "alt": "", "notes": ""}, {"no": 155, "level": "Two Bee", "word": "permit", "alt": "", "notes": ""}, {"no": 156, "level": "Two Bee", "word": "lunar", "alt": "", "notes": ""}, {"no": 157, "level": "Two Bee", "word": "woven", "alt": "", "notes": ""}, {"no": 158, "level": "Two Bee", "word": "granola", "alt": "", "notes": ""}, {"no": 159, "level": "Two Bee", "word": "laughter", "alt": "", "notes": ""}, {"no": 160, "level": "Two Bee", "word": "lounge", "alt": "", "notes": ""}, {"no": 161, "level": "Two Bee", "word": "duration", "alt": "", "notes": ""}, {"no": 162, "level": "Two Bee", "word": "examine", "alt": "", "notes": ""}, {"no": 163, "level": "Two Bee", "word": "tissues", "alt": "", "notes": ""}, {"no": 164, "level": "Two Bee", "word": "compromise", "alt": "", "notes": ""}, {"no": 165, "level": "Two Bee", "word": "bifocals", "alt": "", "notes": ""}, {"no": 166, "level": "Two Bee", "word": "geologist", "alt": "", "notes": ""}, {"no": 167, "level": "Two Bee", "word": "atmosphere", "alt": "", "notes": ""}, {"no": 168, "level": "Two Bee", "word": "helium", "alt": "", "notes": ""}, {"no": 169, "level": "Two Bee", "word": "annoyance", "alt": "", "notes": ""}, {"no": 170, "level": "Two Bee", "word": "cuddle", "alt": "", "notes": ""}, {"no": 171, "level": "Two Bee", "word": "basement", "alt": "", "notes": ""}, {"no": 172, "level": "Two Bee", "word": "butterflies", "alt": "", "notes": ""}, {"no": 173, "level": "Two Bee", "word": "sniffling", "alt": "", "notes": ""}, {"no": 174, "level": "Two Bee", "word": "awning", "alt": "", "notes": ""}, {"no": 175, "level": "Two Bee", "word": "boycotting", "alt": "", "notes": ""}, {"no": 176, "level": "Two Bee", "word": "proclaim", "alt": "", "notes": ""}, {"no": 177, "level": "Two Bee", "word": "warrior", "alt": "", "notes": ""}, {"no": 178, "level": "Two Bee", "word": "salary", "alt": "", "notes": ""}, {"no": 179, "level": "Two Bee", "word": "jovial", "alt": "", "notes": ""}, {"no": 180, "level": "Two Bee", "word": "dictionary", "alt": "", "notes": ""}, {"no": 181, "level": "Two Bee", "word": "versus", "alt": "", "notes": ""}, {"no": 182, "level": "Two Bee", "word": "marlin", "alt": "", "notes": ""}, {"no": 183, "level": "Two Bee", "word": "incident", "alt": "", "notes": ""}, {"no": 184, "level": "Two Bee", "word": "cutlery", "alt": "", "notes": ""}, {"no": 185, "level": "Two Bee", "word": "bellowed", "alt": "", "notes": ""}, {"no": 186, "level": "Two Bee", "word": "disappointment", "alt": "", "notes": ""}, {"no": 187, "level": "Two Bee", "word": "suggested", "alt": "", "notes": ""}, {"no": 188, "level": "Two Bee", "word": "interruption", "alt": "", "notes": ""}, {"no": 189, "level": "Two Bee", "word": "puffy", "alt": "", "notes": ""}, {"no": 190, "level": "Two Bee", "word": "burlap", "alt": "", "notes": ""}, {"no": 191, "level": "Two Bee", "word": "kelp", "alt": "", "notes": ""}, {"no": 192, "level": "Two Bee", "word": "beneath", "alt": "", "notes": ""}, {"no": 193, "level": "Two Bee", "word": "fickle", "alt": "", "notes": ""}, {"no": 194, "level": "Two Bee", "word": "molten", "alt": "", "notes": ""}, {"no": 195, "level": "Two Bee", "word": "thimble", "alt": "", "notes": ""}, {"no": 196, "level": "Two Bee", "word": "rigid", "alt": "", "notes": ""}, {"no": 197, "level": "Two Bee", "word": "disappear", "alt": "", "notes": ""}, {"no": 198, "level": "Two Bee", "word": "inferior", "alt": "", "notes": ""}, {"no": 199, "level": "Two Bee", "word": "business", "alt": "", "notes": ""}, {"no": 200, "level": "Two Bee", "word": "lullaby", "alt": "", "notes": ""}, {"no": 201, "level": "Two Bee", "word": "Halloween", "alt": "", "notes": ""}, {"no": 202, "level": "Two Bee", "word": "Japanese", "alt": "", "notes": ""}, {"no": 203, "level": "Two Bee", "word": "chisel", "alt": "", "notes": ""}, {"no": 204, "level": "Two Bee", "word": "organism", "alt": "", "notes": ""}, {"no": 205, "level": "Two Bee", "word": "truant", "alt": "", "notes": ""}, {"no": 206, "level": "Two Bee", "word": "chimpanzees", "alt": "", "notes": ""}, {"no": 207, "level": "Two Bee", "word": "concentrate", "alt": "", "notes": ""}, {"no": 208, "level": "Two Bee", "word": "tiptoed", "alt": "", "notes": ""}, {"no": 209, "level": "Two Bee", "word": "wetlands", "alt": "", "notes": ""}, {"no": 210, "level": "Two Bee", "word": "property", "alt": "", "notes": ""}, {"no": 211, "level": "Two Bee", "word": "tractor", "alt": "", "notes": ""}, {"no": 212, "level": "Two Bee", "word": "relief", "alt": "", "notes": ""}, {"no": 213, "level": "Two Bee", "word": "elite", "alt": "", "notes": ""}, {"no": 214, "level": "Two Bee", "word": "custody", "alt": "", "notes": ""}, {"no": 215, "level": "Two Bee", "word": "fierce", "alt": "", "notes": ""}, {"no": 216, "level": "Two Bee", "word": "hurdler", "alt": "", "notes": ""}, {"no": 217, "level": "Two Bee", "word": "December", "alt": "", "notes": ""}, {"no": 218, "level": "Two Bee", "word": "reinstate", "alt": "", "notes": ""}, {"no": 219, "level": "Two Bee", "word": "opposite", "alt": "", "notes": ""}, {"no": 220, "level": "Two Bee", "word": "compliment", "alt": "", "notes": ""}, {"no": 221, "level": "Two Bee", "word": "investment", "alt": "", "notes": ""}, {"no": 222, "level": "Two Bee", "word": "fundraiser", "alt": "", "notes": ""}, {"no": 223, "level": "Two Bee", "word": "quail", "alt": "", "notes": ""}, {"no": 224, "level": "Two Bee", "word": "pamphlet", "alt": "", "notes": ""}, {"no": 225, "level": "Two Bee", "word": "desperate", "alt": "", "notes": ""}, {"no": 226, "level": "Two Bee", "word": "piñata", "alt": "", "notes": ""}, {"no": 227, "level": "Two Bee", "word": "territory", "alt": "", "notes": ""}, {"no": 228, "level": "Two Bee", "word": "monorail", "alt": "", "notes": ""}, {"no": 229, "level": "Two Bee", "word": "alphabetical", "alt": "", "notes": ""}, {"no": 230, "level": "Two Bee", "word": "prejudice", "alt": "", "notes": ""}, {"no": 231, "level": "Two Bee", "word": "cartridge", "alt": "", "notes": ""}, {"no": 232, "level": "Two Bee", "word": "fertilizer", "alt": "fertiliser", "notes": "British spelling"}, {"no": 233, "level": "Two Bee", "word": "sorceress", "alt": "", "notes": ""}, {"no": 234, "level": "Two Bee", "word": "singularity", "alt": "", "notes": ""}, {"no": 235, "level": "Two Bee", "word": "battalion", "alt": "", "notes": ""}, {"no": 236, "level": "Two Bee", "word": "perimeter", "alt": "", "notes": ""}, {"no": 237, "level": "Two Bee", "word": "meticulous", "alt": "", "notes": ""}, {"no": 238, "level": "Two Bee", "word": "megahertz", "alt": "", "notes": ""}, {"no": 239, "level": "Two Bee", "word": "insurrection", "alt": "", "notes": ""}, {"no": 240, "level": "Two Bee", "word": "fascism", "alt": "", "notes": ""}, {"no": 241, "level": "Two Bee", "word": "reservoir", "alt": "", "notes": ""}, {"no": 242, "level": "Two Bee", "word": "carrion", "alt": "", "notes": ""}, {"no": 243, "level": "Two Bee", "word": "elliptical", "alt": "", "notes": ""}, {"no": 244, "level": "Two Bee", "word": "cemetery", "alt": "", "notes": ""}, {"no": 245, "level": "Two Bee", "word": "stragglers", "alt": "", "notes": ""}, {"no": 246, "level": "Two Bee", "word": "exploratory", "alt": "", "notes": ""}, {"no": 247, "level": "Two Bee", "word": "integrity", "alt": "", "notes": ""}, {"no": 248, "level": "Two Bee", "word": "solidarity", "alt": "", "notes": ""}, {"no": 249, "level": "Two Bee", "word": "segregation", "alt": "", "notes": ""}, {"no": 250, "level": "Two Bee", "word": "apprentice", "alt": "", "notes": ""}, {"no": 251, "level": "Two Bee", "word": "glamorous", "alt": "", "notes": ""}, {"no": 252, "level": "Two Bee", "word": "fictitious", "alt": "", "notes": ""}, {"no": 253, "level": "Two Bee", "word": "collateral", "alt": "", "notes": ""}, {"no": 254, "level": "Two Bee", "word": "precedent", "alt": "", "notes": ""}, {"no": 255, "level": "Two Bee", "word": "haddock", "alt": "", "notes": ""}, {"no": 256, "level": "Two Bee", "word": "cosmodrome", "alt": "", "notes": ""}, {"no": 257, "level": "Two Bee", "word": "regolith", "alt": "", "notes": ""}, {"no": 258, "level": "Two Bee", "word": "pheasants", "alt": "", "notes": ""}, {"no": 259, "level": "Two Bee", "word": "duende", "alt": "", "notes": ""}, {"no": 260, "level": "Two Bee", "word": "matrilineal", "alt": "", "notes": ""}, {"no": 261, "level": "Two Bee", "word": "glaucoma", "alt": "", "notes": ""}, {"no": 262, "level": "Two Bee", "word": "staccato", "alt": "", "notes": ""}, {"no": 263, "level": "Two Bee", "word": "dachshund", "alt": "", "notes": ""}, {"no": 264, "level": "Two Bee", "word": "albino", "alt": "", "notes": ""}, {"no": 265, "level": "Two Bee", "word": "indigo", "alt": "", "notes": ""}, {"no": 266, "level": "Two Bee", "word": "Oregon", "alt": "", "notes": ""}, {"no": 267, "level": "Two Bee", "word": "calico", "alt": "", "notes": ""}, {"no": 268, "level": "Two Bee", "word": "tortillas", "alt": "", "notes": ""}, {"no": 269, "level": "Two Bee", "word": "synthetic", "alt": "", "notes": ""}, {"no": 270, "level": "Two Bee", "word": "salamanders", "alt": "", "notes": ""}, {"no": 271, "level": "Two Bee", "word": "convertible", "alt": "", "notes": ""}, {"no": 272, "level": "Two Bee", "word": "initiation", "alt": "", "notes": ""}, {"no": 273, "level": "Two Bee", "word": "materialize", "alt": "materialise", "notes": "British spelling"}, {"no": 274, "level": "Two Bee", "word": "hypothermia", "alt": "", "notes": ""}, {"no": 275, "level": "Two Bee", "word": "arthritis", "alt": "", "notes": ""}, {"no": 276, "level": "Two Bee", "word": "pentathletes", "alt": "", "notes": ""}, {"no": 277, "level": "Two Bee", "word": "predecessor", "alt": "", "notes": ""}, {"no": 278, "level": "Two Bee", "word": "conscious", "alt": "", "notes": ""}, {"no": 279, "level": "Two Bee", "word": "piteously", "alt": "", "notes": ""}, {"no": 280, "level": "Two Bee", "word": "iridium", "alt": "", "notes": ""}, {"no": 281, "level": "Two Bee", "word": "rendezvous", "alt": "", "notes": "Handwritten below"}, {"no": 282, "level": "Two Bee", "word": "ridiculous", "alt": "", "notes": ""}, {"no": 283, "level": "Two Bee", "word": "bratwurst", "alt": "", "notes": ""}, {"no": 284, "level": "Two Bee", "word": "rebuttal", "alt": "", "notes": ""}, {"no": 285, "level": "Two Bee", "word": "sputnik", "alt": "", "notes": ""}, {"no": 286, "level": "Two Bee", "word": "civilian", "alt": "", "notes": ""}, {"no": 287, "level": "Two Bee", "word": "Caesar", "alt": "", "notes": ""}, {"no": 288, "level": "Two Bee", "word": "suspension", "alt": "", "notes": ""}, {"no": 289, "level": "Two Bee", "word": "snarkiness", "alt": "", "notes": ""}, {"no": 290, "level": "Two Bee", "word": "mascara", "alt": "", "notes": ""}, {"no": 291, "level": "Two Bee", "word": "magnesium", "alt": "", "notes": ""}, {"no": 292, "level": "Two Bee", "word": "optometrist", "alt": "", "notes": ""}, {"no": 293, "level": "Two Bee", "word": "schnauzer", "alt": "", "notes": ""}, {"no": 294, "level": "Two Bee", "word": "persnickety", "alt": "", "notes": ""}, {"no": 295, "level": "Two Bee", "word": "Senegal", "alt": "", "notes": ""}, {"no": 296, "level": "Two Bee", "word": "Polaroid", "alt": "", "notes": ""}, {"no": 297, "level": "Two Bee", "word": "arnica", "alt": "", "notes": ""}, {"no": 298, "level": "Two Bee", "word": "adrenaline", "alt": "", "notes": ""}, {"no": 299, "level": "Two Bee", "word": "romerill", "alt": "", "notes": "Handwritten note"}, {"no": 300, "level": "Two Bee", "word": "Aeolus", "alt": "", "notes": "Handwritten below"}, {"no": 301, "level": "Three Bee", "word": "newt", "alt": "", "notes": ""}, {"no": 302, "level": "Three Bee", "word": "generosity", "alt": "", "notes": ""}, {"no": 303, "level": "Three Bee", "word": "wallowing", "alt": "", "notes": ""}, {"no": 304, "level": "Three Bee", "word": "mewling", "alt": "", "notes": ""}, {"no": 305, "level": "Three Bee", "word": "panoramic", "alt": "", "notes": ""}, {"no": 306, "level": "Three Bee", "word": "gauntlets", "alt": "", "notes": ""}, {"no": 307, "level": "Three Bee", "word": "appetizing", "alt": "", "notes": ""}, {"no": 308, "level": "Three Bee", "word": "prospective", "alt": "", "notes": ""}, {"no": 309, "level": "Three Bee", "word": "preconception", "alt": "", "notes": ""}, {"no": 310, "level": "Three Bee", "word": "hemisphere", "alt": "", "notes": ""}, {"no": 311, "level": "Three Bee", "word": "reluctance", "alt": "", "notes": ""}, {"no": 312, "level": "Three Bee", "word": "propeller", "alt": "", "notes": ""}, {"no": 313, "level": "Three Bee", "word": "settee", "alt": "", "notes": ""}, {"no": 314, "level": "Three Bee", "word": "finesse", "alt": "", "notes": ""}, {"no": 315, "level": "Three Bee", "word": "curriculum", "alt": "", "notes": ""}, {"no": 316, "level": "Three Bee", "word": "enigmatic", "alt": "", "notes": ""}, {"no": 317, "level": "Three Bee", "word": "hypothesis", "alt": "", "notes": ""}, {"no": 318, "level": "Three Bee", "word": "thrummed", "alt": "", "notes": ""}, {"no": 319, "level": "Three Bee", "word": "burnished", "alt": "", "notes": ""}, {"no": 320, "level": "Three Bee", "word": "imperial", "alt": "", "notes": ""}, {"no": 321, "level": "Three Bee", "word": "generator", "alt": "", "notes": ""}, {"no": 322, "level": "Three Bee", "word": "Doberman", "alt": "", "notes": ""}, {"no": 323, "level": "Three Bee", "word": "inanimate", "alt": "", "notes": ""}, {"no": 324, "level": "Three Bee", "word": "sentinels", "alt": "", "notes": ""}, {"no": 325, "level": "Three Bee", "word": "subscription", "alt": "", "notes": ""}, {"no": 326, "level": "Three Bee", "word": "procession", "alt": "", "notes": ""}, {"no": 327, "level": "Three Bee", "word": "seminal", "alt": "", "notes": ""}, {"no": 328, "level": "Three Bee", "word": "consulate", "alt": "", "notes": ""}, {"no": 329, "level": "Three Bee", "word": "modish", "alt": "", "notes": ""}, {"no": 330, "level": "Three Bee", "word": "unconscious", "alt": "", "notes": ""}, {"no": 331, "level": "Three Bee", "word": "foliage", "alt": "", "notes": ""}, {"no": 332, "level": "Three Bee", "word": "quizzically", "alt": "", "notes": ""}, {"no": 333, "level": "Three Bee", "word": "increments", "alt": "", "notes": ""}, {"no": 334, "level": "Three Bee", "word": "reassurance", "alt": "", "notes": ""}, {"no": 335, "level": "Three Bee", "word": "censers", "alt": "", "notes": ""}, {"no": 336, "level": "Three Bee", "word": "embankment", "alt": "", "notes": ""}, {"no": 337, "level": "Three Bee", "word": "mortar", "alt": "", "notes": ""}, {"no": 338, "level": "Three Bee", "word": "persistent", "alt": "", "notes": ""}, {"no": 339, "level": "Three Bee", "word": "dominion", "alt": "", "notes": ""}, {"no": 340, "level": "Three Bee", "word": "lemmings", "alt": "", "notes": ""}, {"no": 341, "level": "Three Bee", "word": "frequency", "alt": "", "notes": ""}, {"no": 342, "level": "Three Bee", "word": "blithely", "alt": "", "notes": ""}, {"no": 343, "level": "Three Bee", "word": "tenuous", "alt": "", "notes": ""}, {"no": 344, "level": "Three Bee", "word": "saxophone", "alt": "", "notes": ""}, {"no": 345, "level": "Three Bee", "word": "canter", "alt": "", "notes": ""}, {"no": 346, "level": "Three Bee", "word": "cuisine", "alt": "", "notes": ""}, {"no": 347, "level": "Three Bee", "word": "influenza", "alt": "", "notes": ""}, {"no": 348, "level": "Three Bee", "word": "odorant", "alt": "odourant", "notes": "British spelling"}, {"no": 349, "level": "Three Bee", "word": "crocheted", "alt": "", "notes": ""}, {"no": 350, "level": "Three Bee", "word": "apologetic", "alt": "", "notes": ""}, {"no": 351, "level": "Three Bee", "word": "lapels", "alt": "", "notes": ""}, {"no": 352, "level": "Three Bee", "word": "unrelenting", "alt": "", "notes": ""}, {"no": 353, "level": "Three Bee", "word": "arsonists", "alt": "", "notes": ""}, {"no": 354, "level": "Three Bee", "word": "authority", "alt": "", "notes": ""}, {"no": 355, "level": "Three Bee", "word": "decisively", "alt": "", "notes": ""}, {"no": 356, "level": "Three Bee", "word": "auditory", "alt": "", "notes": ""}, {"no": 357, "level": "Three Bee", "word": "self-sufficient", "alt": "", "notes": ""}, {"no": 358, "level": "Three Bee", "word": "conspicuous", "alt": "", "notes": ""}, {"no": 359, "level": "Three Bee", "word": "perpendicular", "alt": "", "notes": ""}, {"no": 360, "level": "Three Bee", "word": "torrential", "alt": "", "notes": ""}, {"no": 361, "level": "Three Bee", "word": "sauntered", "alt": "", "notes": ""}, {"no": 362, "level": "Three Bee", "word": "juniper", "alt": "", "notes": ""}, {"no": 363, "level": "Three Bee", "word": "palazzo", "alt": "", "notes": ""}, {"no": 364, "level": "Three Bee", "word": "irrelevant", "alt": "", "notes": ""}, {"no": 365, "level": "Three Bee", "word": "diplomatically", "alt": "", "notes": ""}, {"no": 366, "level": "Three Bee", "word": "calibrate", "alt": "", "notes": ""}, {"no": 367, "level": "Three Bee", "word": "credenza", "alt": "", "notes": ""}, {"no": 368, "level": "Three Bee", "word": "comprehensible", "alt": "", "notes": ""}, {"no": 369, "level": "Three Bee", "word": "trenchant", "alt": "", "notes": ""}, {"no": 370, "level": "Three Bee", "word": "despondent", "alt": "", "notes": ""}, {"no": 371, "level": "Three Bee", "word": "echolocation", "alt": "", "notes": ""}, {"no": 372, "level": "Three Bee", "word": "conflagration", "alt": "", "notes": ""}, {"no": 373, "level": "Three Bee", "word": "thermotaxis", "alt": "", "notes": ""}, {"no": 374, "level": "Three Bee", "word": "inaugurate", "alt": "", "notes": ""}, {"no": 375, "level": "Three Bee", "word": "bioluminescence", "alt": "", "notes": ""}, {"no": 376, "level": "Three Bee", "word": "chickadee", "alt": "", "notes": ""}, {"no": 377, "level": "Three Bee", "word": "asymmetric", "alt": "", "notes": ""}, {"no": 378, "level": "Three Bee", "word": "sharpei", "alt": "", "notes": ""}, {"no": 379, "level": "Three Bee", "word": "endothermy", "alt": "", "notes": ""}, {"no": 380, "level": "Three Bee", "word": "éclair", "alt": "", "notes": ""}, {"no": 381, "level": "Three Bee", "word": "irascibility", "alt": "", "notes": ""}, {"no": 382, "level": "Three Bee", "word": "a cappella", "alt": "", "notes": ""}, {"no": 383, "level": "Three Bee", "word": "Amharic", "alt": "", "notes": ""}, {"no": 384, "level": "Three Bee", "word": "Gloucester", "alt": "", "notes": ""}, {"no": 385, "level": "Three Bee", "word": "prosciutto", "alt": "", "notes": ""}, {"no": 386, "level": "Three Bee", "word": "chitinous", "alt": "", "notes": ""}, {"no": 387, "level": "Three Bee", "word": "Krio", "alt": "", "notes": ""}, {"no": 388, "level": "Three Bee", "word": "Addis Ababa", "alt": "", "notes": ""}, {"no": 389, "level": "Three Bee", "word": "protectorate", "alt": "", "notes": ""}, {"no": 390, "level": "Three Bee", "word": "pulmonary", "alt": "", "notes": ""}, {"no": 391, "level": "Three Bee", "word": "approximation", "alt": "", "notes": ""}, {"no": 392, "level": "Three Bee", "word": "glycerin", "alt": "glycerine", "notes": "Preferred: glycerin"}, {"no": 393, "level": "Three Bee", "word": "alabaster", "alt": "", "notes": ""}, {"no": 394, "level": "Three Bee", "word": "arugula", "alt": "", "notes": ""}, {"no": 395, "level": "Three Bee", "word": "vibrometer", "alt": "", "notes": ""}, {"no": 396, "level": "Three Bee", "word": "mayonnaise", "alt": "", "notes": ""}, {"no": 397, "level": "Three Bee", "word": "sputum", "alt": "", "notes": ""}, {"no": 398, "level": "Three Bee", "word": "cerulean", "alt": "", "notes": ""}, {"no": 399, "level": "Three Bee", "word": "cul-de-sac", "alt": "", "notes": ""}, {"no": 400, "level": "Three Bee", "word": "electrolytes", "alt": "", "notes": ""}, {"no": 401, "level": "Three Bee", "word": "ototoxic", "alt": "", "notes": ""}, {"no": 402, "level": "Three Bee", "word": "Aphrodite", "alt": "", "notes": ""}, {"no": 403, "level": "Three Bee", "word": "bogong moth", "alt": "", "notes": ""}, {"no": 404, "level": "Three Bee", "word": "yakuza", "alt": "", "notes": ""}, {"no": 405, "level": "Three Bee", "word": "sensilla", "alt": "", "notes": ""}, {"no": 406, "level": "Three Bee", "word": "eponymous", "alt": "", "notes": ""}, {"no": 407, "level": "Three Bee", "word": "Presbyterian", "alt": "", "notes": ""}, {"no": 408, "level": "Three Bee", "word": "lactobacillus", "alt": "", "notes": ""}, {"no": 409, "level": "Three Bee", "word": "spes phthisica", "alt": "", "notes": ""}, {"no": 410, "level": "Three Bee", "word": "Delaware", "alt": "", "notes": ""}, {"no": 411, "level": "Three Bee", "word": "undulating", "alt": "", "notes": ""}, {"no": 412, "level": "Three Bee", "word": "phantasmal", "alt": "", "notes": ""}, {"no": 413, "level": "Three Bee", "word": "brazier", "alt": "brasier", "notes": "Preferred: brazier"}, {"no": 414, "level": "Three Bee", "word": "arachnid", "alt": "", "notes": ""}, {"no": 415, "level": "Three Bee", "word": "pathologically", "alt": "", "notes": ""}, {"no": 416, "level": "Three Bee", "word": "affinities", "alt": "", "notes": ""}, {"no": 417, "level": "Three Bee", "word": "embodiment", "alt": "", "notes": ""}, {"no": 418, "level": "Three Bee", "word": "porpoises", "alt": "", "notes": ""}, {"no": 419, "level": "Three Bee", "word": "psychological", "alt": "", "notes": ""}, {"no": 420, "level": "Three Bee", "word": "assemblage", "alt": "", "notes": ""}, {"no": 421, "level": "Three Bee", "word": "leprosy", "alt": "", "notes": ""}, {"no": 422, "level": "Three Bee", "word": "eureka", "alt": "", "notes": ""}, {"no": 423, "level": "Three Bee", "word": "annelids", "alt": "", "notes": ""}, {"no": 424, "level": "Three Bee", "word": "kerosene", "alt": "kerosine", "notes": "Preferred: kerosene"}, {"no": 425, "level": "Three Bee", "word": "Pennsylvania", "alt": "", "notes": ""}, {"no": 426, "level": "Three Bee", "word": "ampulla", "alt": "", "notes": ""}, {"no": 427, "level": "Three Bee", "word": "solenodon", "alt": "", "notes": ""}, {"no": 428, "level": "Three Bee", "word": "Sierra Leone", "alt": "", "notes": ""}, {"no": 429, "level": "Three Bee", "word": "Bildungsroman", "alt": "", "notes": ""}, {"no": 430, "level": "Three Bee", "word": "vibrissae", "alt": "", "notes": ""}, {"no": 431, "level": "Three Bee", "word": "phenomenon", "alt": "", "notes": ""}, {"no": 432, "level": "Three Bee", "word": "alleviate", "alt": "", "notes": ""}, {"no": 433, "level": "Three Bee", "word": "legation", "alt": "", "notes": ""}, {"no": 434, "level": "Three Bee", "word": "diffidence", "alt": "", "notes": ""}, {"no": 435, "level": "Three Bee", "word": "butane", "alt": "", "notes": ""}, {"no": 436, "level": "Three Bee", "word": "cataract", "alt": "", "notes": ""}, {"no": 437, "level": "Three Bee", "word": "quiche", "alt": "", "notes": ""}, {"no": 438, "level": "Three Bee", "word": "euphemism", "alt": "", "notes": ""}, {"no": 439, "level": "Three Bee", "word": "acolyte", "alt": "", "notes": ""}, {"no": 440, "level": "Three Bee", "word": "innocuous", "alt": "", "notes": ""}, {"no": 441, "level": "Three Bee", "word": "Tripoli", "alt": "", "notes": ""}, {"no": 442, "level": "Three Bee", "word": "neurological", "alt": "", "notes": ""}, {"no": 443, "level": "Three Bee", "word": "mysticetes", "alt": "", "notes": ""}, {"no": 444, "level": "Three Bee", "word": "Eritrea", "alt": "", "notes": ""}, {"no": 445, "level": "Three Bee", "word": "forsythia", "alt": "", "notes": ""}, {"no": 446, "level": "Three Bee", "word": "salicylic acid", "alt": "", "notes": ""}, {"no": 447, "level": "Three Bee", "word": "stomatopods", "alt": "", "notes": ""}, {"no": 448, "level": "Three Bee", "word": "frankincense", "alt": "", "notes": ""}, {"no": 449, "level": "Three Bee", "word": "trichobothria", "alt": "", "notes": ""}, {"no": 450, "level": "Three Bee", "word": "Cappadocia", "alt": "", "notes": ""}];
-    const STORAGE_KEY = "spelling_bee_progress_v2";
+    const TEST_STORAGE_KEY = "spelling_bee_progress_v2";
+    const PRACTICE_STORAGE_KEY = "spelling_bee_practice_v1";
 
-    let progress = loadProgress();
+    let progress = loadJson(TEST_STORAGE_KEY);
+    let practiceProgress = loadJson(PRACTICE_STORAGE_KEY);
+    let appMode = "test"; // "test" | "practice"
     let selectedLevel = "One Bee";
     let historyFilter = "tested";
     let historyOpen = false;
+    let practiceFilter = "all";
     let currentSet = [];
     let currentIndex = 0;
     let speakDelayTimer = null;
@@ -573,9 +799,13 @@
     let voices = [];
     let sessionSaved = false;
 
+    const topModeTabs = document.getElementById("topModeTabs");
+    const sharedControls = document.getElementById("sharedControls");
     const setupScreen = document.getElementById("setupScreen");
+    const practiceScreen = document.getElementById("practiceScreen");
     const testScreen = document.getElementById("testScreen");
     const resultsScreen = document.getElementById("resultsScreen");
+
     const voiceSelect = document.getElementById("voiceSelect");
     const rateSelect = document.getElementById("rateSelect");
     const batchSizeInput = document.getElementById("batchSize");
@@ -595,6 +825,18 @@
     const importInput = document.getElementById("importInput");
     const resetProgressBtn = document.getElementById("resetProgressBtn");
 
+    const pStatPracticed = document.getElementById("pStatPracticed");
+    const pStatOk = document.getElementById("pStatOk");
+    const pStatMissed = document.getElementById("pStatMissed");
+    const pStatAccuracy = document.getElementById("pStatAccuracy");
+    const wordGrid = document.getElementById("wordGrid");
+    const practiceSort = document.getElementById("practiceSort");
+    const practiceSearch = document.getElementById("practiceSearch");
+    const practiceCountBadge = document.getElementById("practiceCountBadge");
+    const exportBtnPractice = document.getElementById("exportBtnPractice");
+    const importInputPractice = document.getElementById("importInputPractice");
+    const resetPracticeBtn = document.getElementById("resetPracticeBtn");
+
     const progressFill = document.getElementById("progressFill");
     const wordCounter = document.getElementById("wordCounter");
     const wordBigNum = document.getElementById("wordBigNum");
@@ -611,29 +853,57 @@
     const backBtn = document.getElementById("backBtn");
     const newSetBtn = document.getElementById("newSetBtn");
 
-    function loadProgress() {
+    function loadJson(key) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : {};
       } catch (e) {
         return {};
       }
     }
 
-    function saveProgress() {
+    function saveJson(key, obj) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        localStorage.setItem(key, JSON.stringify(obj));
       } catch (e) {
         console.warn("Could not save progress:", e);
       }
     }
 
+    function saveTestProgress() { saveJson(TEST_STORAGE_KEY, progress); }
+    function savePracticeProgress() { saveJson(PRACTICE_STORAGE_KEY, practiceProgress); }
+
     function wordKey(item) {
       return `${item.level}::${item.word}`;
     }
 
-    function getStats(item) {
-      return progress[wordKey(item)] || { seen: 0, correct: 0, wrong: 0, lastMissed: false, lastSeen: 0 };
+    function getTestStats(item) {
+      return progress[wordKey(item)] || { seen: 0, correct: 0, wrong: 0, lastMissed: false, lastSeen: 0, recent: [] };
+    }
+
+    function getPracticeStats(item) {
+      return practiceProgress[wordKey(item)] || { seen: 0, correct: 0, wrong: 0, lastMissed: false, lastSeen: 0, recent: [] };
+    }
+
+    function getRecentSummary(st) {
+      if (Array.isArray(st.recent) && st.recent.length > 0) {
+        const r = st.recent.slice(-5);
+        const missCount = r.filter(x => !x).length;
+        return { list: r, count: r.length, missCount, isFallback: false };
+      }
+      if (st.seen > 0) {
+        const count = Math.min(5, st.seen);
+        const missCount = Math.min(count, st.wrong);
+        const okCount = count - missCount;
+        const list = [...Array(okCount).fill(true), ...Array(missCount).fill(false)];
+        return { list, count, missCount, isFallback: true };
+      }
+      return { list: [], count: 0, missCount: 0, isFallback: false };
+    }
+
+    function renderDotsHtml(list) {
+      if (!list.length) return `<span style="font-size:0.74rem; color:#95a5a6;">-</span>`;
+      return `<span class="dots">${list.map(ok => `<span class="dot ${ok ? 'ok' : 'miss'}"></span>`).join("")}</span>`;
     }
 
     function formatDate(ts) {
@@ -664,6 +934,18 @@
       speechSynthesis.onvoiceschanged = loadVoices;
     }
 
+    function speakText(text, onStart, onEnd) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = parseFloat(rateSelect.value);
+      const vIdx = parseInt(voiceSelect.value, 10);
+      if (voices[vIdx]) utter.voice = voices[vIdx];
+      if (onStart) utter.onstart = onStart;
+      if (onEnd) utter.onend = onEnd;
+      window.speechSynthesis.speak(utter);
+    }
+
     function shuffle(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -682,17 +964,212 @@
       return level === "All" ? ALL_WORDS : ALL_WORDS.filter(w => w.level === level);
     }
 
+    function switchAppMode(mode) {
+      appMode = mode;
+      stopAuto();
+      window.speechSynthesis.cancel();
+
+      document.querySelectorAll(".mode-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.appmode === mode);
+      });
+
+      document.querySelectorAll(".test-only-ctrl").forEach(el => {
+        el.classList.toggle("hidden", mode === "practice");
+      });
+
+      topModeTabs.classList.remove("hidden");
+      sharedControls.classList.remove("hidden");
+      testScreen.classList.add("hidden");
+      resultsScreen.classList.add("hidden");
+
+      if (mode === "practice") {
+        setupScreen.classList.add("hidden");
+        practiceScreen.classList.remove("hidden");
+        updatePracticeStats();
+        renderPracticeGrid();
+      } else {
+        practiceScreen.classList.add("hidden");
+        setupScreen.classList.remove("hidden");
+        updateDashboard();
+      }
+    }
+
+    function recordPracticeResult(item, isCorrect) {
+      const key = wordKey(item);
+      const prev = practiceProgress[key] || { seen: 0, correct: 0, wrong: 0, lastMissed: false, lastSeen: 0, recent: [] };
+      const st = {
+        ...prev,
+        recent: Array.isArray(prev.recent) ? [...prev.recent] : []
+      };
+      st.seen += 1;
+      st.lastSeen = Date.now();
+      if (isCorrect) {
+        st.correct += 1;
+        st.lastMissed = false;
+        st.recent.push(true);
+      } else {
+        st.wrong += 1;
+        st.lastMissed = true;
+        st.recent.push(false);
+      }
+      if (st.recent.length > 5) st.recent = st.recent.slice(-5);
+      practiceProgress[key] = st;
+      savePracticeProgress();
+      updatePracticeStats();
+      renderPracticeGrid();
+    }
+
+    function undoPracticeResult(item) {
+      const key = wordKey(item);
+      const prev = practiceProgress[key];
+      if (!prev || !Array.isArray(prev.recent) || prev.recent.length === 0) return;
+      const recent = [...prev.recent];
+      const removed = recent.pop();
+      const seen = Math.max(0, (prev.seen || 0) - 1);
+      const correct = Math.max(0, (prev.correct || 0) - (removed ? 1 : 0));
+      const wrong = Math.max(0, (prev.wrong || 0) - (!removed ? 1 : 0));
+      if (seen === 0 && recent.length === 0) {
+        delete practiceProgress[key];
+      } else {
+        practiceProgress[key] = {
+          ...prev,
+          seen,
+          correct,
+          wrong,
+          lastMissed: recent.length > 0 ? !recent[recent.length - 1] : false,
+          recent
+        };
+      }
+      savePracticeProgress();
+      updatePracticeStats();
+      renderPracticeGrid();
+    }
+
+    function updatePracticeStats() {
+      const base = getLevelWords(selectedLevel);
+      let practiced = 0, noMissRecent = 0, hasMissRecent = 0;
+      let totalCorrect = 0, totalSeen = 0;
+
+      base.forEach(item => {
+        const st = getPracticeStats(item);
+        if (st.seen > 0) {
+          practiced++;
+          totalCorrect += st.correct;
+          totalSeen += st.seen;
+          const rec = getRecentSummary(st);
+          if (rec.missCount > 0) hasMissRecent++;
+          else noMissRecent++;
+        }
+      });
+
+      pStatPracticed.textContent = `${practiced}/${base.length}`;
+      pStatOk.textContent = noMissRecent;
+      pStatMissed.textContent = hasMissRecent;
+      pStatAccuracy.textContent = totalSeen > 0 ? `${Math.round((totalCorrect / totalSeen) * 100)}%` : "-";
+    }
+
+    function renderPracticeGrid() {
+      const base = getLevelWords(selectedLevel);
+      const query = practiceSearch.value.trim().toLowerCase();
+      const sortBy = practiceSort.value;
+
+      let rows = base
+        .map(item => {
+          const st = getPracticeStats(item);
+          const rec = getRecentSummary(st);
+          return { item, st, rec };
+        })
+        .filter(({ item, st, rec }) => {
+          if (query && !item.word.toLowerCase().includes(query)) return false;
+          if (practiceFilter === "missedRecent") return rec.missCount > 0;
+          if (practiceFilter === "tested") return st.seen > 0;
+          if (practiceFilter === "unseen") return st.seen === 0;
+          return true;
+        });
+
+      if (sortBy === "missDesc") {
+        rows.sort((a, b) => b.rec.missCount - a.rec.missCount || b.st.seen - a.st.seen || a.item.no - b.item.no);
+      } else if (sortBy === "alpha") {
+        rows.sort((a, b) => a.item.word.localeCompare(b.item.word));
+      } else {
+        rows.sort((a, b) => a.item.no - b.item.no);
+      }
+
+      practiceCountBadge.textContent = `${rows.length} / ${base.length} words`;
+      wordGrid.innerHTML = "";
+
+      if (rows.length === 0) {
+        wordGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:var(--muted); padding:28px;">No matching words found.</div>`;
+        return;
+      }
+
+      rows.forEach(({ item, st, rec }) => {
+        const card = document.createElement("div");
+        card.className = "word-card";
+        if (st.seen > 0) {
+          card.classList.add(rec.missCount > 0 ? "status-missed" : "status-ok");
+        }
+
+        const shortLvl = item.level === "One Bee" ? "1B" : (item.level === "Two Bee" ? "2B" : "3B");
+        const levelTag = selectedLevel === "All" ? `<span class="wc-level-tag">${shortLvl}</span>` : "";
+
+        const statHtml = st.seen > 0
+          ? `<span class="wc-stats"><span class="${rec.missCount > 0 ? 'miss-cnt' : 'ok-cnt'}">오답 ${rec.missCount}</span> / ${st.seen}회</span>`
+          : `<span class="wc-stats" style="color:#95a5a6;">신규</span>`;
+
+        const canUndo = Array.isArray(st.recent) && st.recent.length > 0;
+
+        card.innerHTML = `
+          <button type="button" class="wc-speak-area" title="Click to hear pronunciation">
+            <div class="wc-top">
+              <span class="wc-word">${item.word}</span>
+              <span class="wc-audio">🔊</span>
+            </div>
+            <div class="wc-meta">
+              ${renderDotsHtml(rec.list)}
+              <div style="display:flex; align-items:center; gap:4px;">
+                ${statHtml}
+                ${levelTag}
+              </div>
+            </div>
+          </button>
+          <div class="wc-grade-bar">
+            <button type="button" class="grade-btn grade-ok" title="Record Correct (Practice)">O 정답</button>
+            <button type="button" class="grade-btn grade-miss" title="Record Missed (Practice)">X 오답</button>
+            <button type="button" class="grade-btn grade-undo" title="Undo last practice mark" ${canUndo ? "" : "disabled"}>↩</button>
+          </div>
+        `;
+
+        const speakArea = card.querySelector(".wc-speak-area");
+        speakArea.addEventListener("click", () => {
+          document.querySelectorAll(".word-card.speaking").forEach(el => el.classList.remove("speaking"));
+          card.classList.add("speaking");
+          speakText(item.word, null, () => card.classList.remove("speaking"));
+        });
+
+        card.querySelector(".grade-ok").addEventListener("click", () => recordPracticeResult(item, true));
+        card.querySelector(".grade-miss").addEventListener("click", () => recordPracticeResult(item, false));
+        card.querySelector(".grade-undo").addEventListener("click", () => undoPracticeResult(item));
+
+        wordGrid.appendChild(card);
+      });
+    }
+
     function renderHistoryTable() {
       if (!historyOpen) return;
       const base = getLevelWords(selectedLevel);
       const query = historySearch.value.trim().toLowerCase();
 
       const rows = base
-        .map(item => ({ item, st: getStats(item) }))
-        .filter(({ item, st }) => {
+        .map(item => {
+          const st = getTestStats(item);
+          const rec = getRecentSummary(st);
+          return { item, st, rec };
+        })
+        .filter(({ item, st, rec }) => {
           if (query && !item.word.toLowerCase().includes(query)) return false;
           if (historyFilter === "tested") return st.seen > 0;
-          if (historyFilter === "missed") return st.lastMissed || st.wrong > 0;
+          if (historyFilter === "missed") return st.lastMissed || rec.missCount > 0;
           if (historyFilter === "mastered") return st.seen > 0 && !st.lastMissed;
           if (historyFilter === "unseen") return st.seen === 0;
           return true;
@@ -701,26 +1178,19 @@
 
       historyBody.innerHTML = "";
       if (rows.length === 0) {
-        historyBody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:20px;">No matching words found.</td></tr>`;
+        historyBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:20px;">No matching words found.</td></tr>`;
         return;
       }
 
-      rows.forEach(({ item, st }) => {
-        let lastBadge = `<span class="badge badge-unseen">Unseen</span>`;
-        if (st.seen > 0) {
-          lastBadge = st.lastMissed
-            ? `<span class="badge badge-miss">Missed</span>`
-            : `<span class="badge badge-master">OK</span>`;
-        }
+      rows.forEach(({ item, st, rec }) => {
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td><strong>${item.word}</strong></td>
           <td>${item.level}</td>
           <td style="text-align:center;">${st.seen}</td>
-          <td style="text-align:center; color:var(--success); font-weight:600;">${st.correct}</td>
-          <td style="text-align:center; color:var(--danger); font-weight:600;">${st.wrong}</td>
-          <td>${lastBadge}</td>
-          <td style="color:var(--muted); font-size:0.82rem;">${formatDate(st.lastSeen)}</td>
+          <td style="text-align:center; color:${rec.missCount > 0 ? 'var(--danger)' : 'var(--muted)'}; font-weight:600;">${st.seen > 0 ? `${rec.missCount}/${rec.count}` : '-'}</td>
+          <td>${renderDotsHtml(rec.list)}</td>
+          <td style="color:var(--muted); font-size:0.8rem;">${formatDate(st.lastSeen)}</td>
         `;
         historyBody.appendChild(tr);
       });
@@ -732,7 +1202,7 @@
       let totalCorrect = 0, totalSeen = 0;
 
       base.forEach(item => {
-        const st = getStats(item);
+        const st = getTestStats(item);
         if (st.seen > 0) {
           practiced++;
           totalCorrect += st.correct;
@@ -754,33 +1224,43 @@
         const el = document.getElementById(`cnt-${lvl}`);
         if (!el) return;
         const lw = getLevelWords(lvl);
-        const mCnt = lw.filter(w => getStats(w).seen > 0 && !getStats(w).lastMissed).length;
-        const missCnt = lw.filter(w => getStats(w).lastMissed).length;
-        el.textContent = missCnt > 0
-          ? `${lw.length}w (${missCnt} missed)`
-          : (mCnt > 0 ? `${lw.length}w (${mCnt} done)` : `${lw.length} words`);
+        if (appMode === "practice") {
+          const missCnt = lw.filter(w => getRecentSummary(getPracticeStats(w)).missCount > 0).length;
+          const pCnt = lw.filter(w => getPracticeStats(w).seen > 0).length;
+          el.textContent = missCnt > 0
+            ? `${lw.length}w (연습오답 ${missCnt})`
+            : (pCnt > 0 ? `${lw.length}w (연습 ${pCnt})` : `${lw.length} words`);
+        } else {
+          const mCnt = lw.filter(w => getTestStats(w).seen > 0 && !getTestStats(w).lastMissed).length;
+          const missCnt = lw.filter(w => getTestStats(w).lastMissed).length;
+          el.textContent = missCnt > 0
+            ? `${lw.length}w (${missCnt} missed)`
+            : (mCnt > 0 ? `${lw.length}w (${mCnt} done)` : `${lw.length} words`);
+        }
       });
 
       renderHistoryTable();
+      if (appMode === "practice") {
+        updatePracticeStats();
+        renderPracticeGrid();
+      }
     }
 
     function pickNextSet(size) {
       const base = getLevelWords(selectedLevel);
       const mode = getMode();
 
-      if (mode === "random") {
-        return shuffle(base).slice(0, size);
-      }
+      if (mode === "random") return shuffle(base).slice(0, size);
       if (mode === "missedOnly") {
-        const missed = base.filter(w => getStats(w).lastMissed);
+        const missed = base.filter(w => getTestStats(w).lastMissed);
         if (missed.length === 0) return [];
         return shuffle(missed).slice(0, size);
       }
 
-      const missed = shuffle(base.filter(w => getStats(w).lastMissed));
-      const unseen = shuffle(base.filter(w => getStats(w).seen === 0));
-      const mastered = [...base.filter(w => getStats(w).seen > 0 && !getStats(w).lastMissed)];
-      mastered.sort((a, b) => getStats(a).lastSeen - getStats(b).lastSeen);
+      const missed = shuffle(base.filter(w => getTestStats(w).lastMissed));
+      const unseen = shuffle(base.filter(w => getTestStats(w).seen === 0));
+      const mastered = [...base.filter(w => getTestStats(w).seen > 0 && !getTestStats(w).lastMissed)];
+      mastered.sort((a, b) => getTestStats(a).lastSeen - getTestStats(b).lastSeen);
 
       const picked = [];
       const missedTarget = Math.min(missed.length, Math.max(1, Math.ceil(size * 0.6)));
@@ -791,9 +1271,7 @@
       if (picked.length < size && missed.length > missedTarget) {
         picked.push(...missed.slice(missedTarget, missedTarget + (size - picked.length)));
       }
-      if (picked.length < size) {
-        picked.push(...mastered.slice(0, size - picked.length));
-      }
+      if (picked.length < size) picked.push(...mastered.slice(0, size - picked.length));
       return shuffle(picked);
     }
 
@@ -806,24 +1284,14 @@
 
     function speakWordOnly(onEnd) {
       clearSpeakDelay();
-      window.speechSynthesis.cancel();
       if (!currentSet[currentIndex]) return;
-      const item = currentSet[currentIndex];
-      const utter = new SpeechSynthesisUtterance(item.word);
-      utter.lang = "en-US";
-      utter.rate = parseFloat(rateSelect.value);
-      const vIdx = parseInt(voiceSelect.value, 10);
-      if (voices[vIdx]) utter.voice = voices[vIdx];
-      if (onEnd) utter.onend = onEnd;
-      window.speechSynthesis.speak(utter);
+      speakText(currentSet[currentIndex].word, null, onEnd);
     }
 
     function speakWithPause(onEnd) {
       clearSpeakDelay();
       window.speechSynthesis.cancel();
-      speakDelayTimer = setTimeout(() => {
-        speakWordOnly(onEnd);
-      }, 500);
+      speakDelayTimer = setTimeout(() => speakWordOnly(onEnd), 500);
     }
 
     function renderTestView() {
@@ -877,7 +1345,10 @@
       }
       currentIndex = 0;
       sessionSaved = false;
+      topModeTabs.classList.add("hidden");
+      sharedControls.classList.add("hidden");
       setupScreen.classList.add("hidden");
+      practiceScreen.classList.add("hidden");
       resultsScreen.classList.add("hidden");
       testScreen.classList.remove("hidden");
       renderTestView();
@@ -894,18 +1365,17 @@
       retryMissedBtn.classList.add("hidden");
 
       currentSet.forEach((item, idx) => {
-        const st = getStats(item);
+        const st = getTestStats(item);
+        const rec = getRecentSummary(st);
         const tr = document.createElement("tr");
         const metaParts = [];
         if (item.alt) metaParts.push(`Alt: ${item.alt}`);
         if (item.notes) metaParts.push(item.notes);
         const metaHtml = metaParts.length ? `<div class="answer-meta">${metaParts.join(" · ")}</div>` : "";
 
-        let histHtml = `<span class="badge badge-unseen">New</span>`;
-        if (st.seen > 0) {
-          const cls = st.lastMissed ? "badge badge-miss" : "badge badge-master";
-          histHtml = `<span class="${cls}">${st.correct}/${st.seen} ok</span>`;
-        }
+        const histHtml = st.seen > 0
+          ? `<div style="display:flex; flex-direction:column; gap:3px;">${renderDotsHtml(rec.list)}<span style="font-size:0.75rem; color:var(--muted);">오답 ${rec.missCount}/${rec.count} · 총 ${st.seen}회</span></div>`
+          : `<span class="badge badge-unseen">New</span>`;
 
         tr.innerHTML = `
           <td><strong>${idx + 1}</strong></td>
@@ -937,24 +1407,82 @@
         const idx = parseInt(cb.dataset.idx, 10);
         const item = currentSet[idx];
         const key = wordKey(item);
-        const st = progress[key] || { seen: 0, correct: 0, wrong: 0, lastMissed: false, lastSeen: 0 };
+        const prev = progress[key] || { seen: 0, correct: 0, wrong: 0, lastMissed: false, lastSeen: 0, recent: [] };
+        const st = {
+          ...prev,
+          recent: Array.isArray(prev.recent) ? [...prev.recent] : []
+        };
+
         st.seen += 1;
         st.lastSeen = now;
         if (cb.checked) {
           st.wrong += 1;
           st.lastMissed = true;
+          st.recent.push(false);
           missedList.push(item);
         } else {
           st.correct += 1;
           st.lastMissed = false;
+          st.recent.push(true);
         }
+        if (st.recent.length > 5) st.recent = st.recent.slice(-5);
         progress[key] = st;
       });
-      saveProgress();
+      saveTestProgress();
       sessionSaved = true;
       updateDashboard();
       return missedList;
     }
+
+    function exportAllJson() {
+      const payload = {
+        version: "v5",
+        exportedAt: new Date().toISOString(),
+        test: progress,
+        practice: practiceProgress
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `spelling_bee_progress_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function handleImportJson(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (data && typeof data === "object" && ("test" in data || "practice" in data)) {
+            if (data.test && typeof data.test === "object") {
+              progress = data.test;
+              saveTestProgress();
+            }
+            if (data.practice && typeof data.practice === "object") {
+              practiceProgress = data.practice;
+              savePracticeProgress();
+            }
+          } else {
+            // Back-compatible with v2/v3/v4 flat JSON format
+            progress = data;
+            saveTestProgress();
+          }
+          updateDashboard();
+          alert("Progress imported successfully!");
+        } catch (err) {
+          alert("Invalid progress JSON file.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Event Listeners
+    document.querySelectorAll(".mode-tab").forEach(btn => {
+      btn.addEventListener("click", () => switchAppMode(btn.dataset.appmode));
+    });
 
     document.querySelectorAll(".level-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -972,16 +1500,26 @@
       renderHistoryTable();
     });
 
-    document.querySelectorAll(".pill-btn").forEach(btn => {
+    document.querySelectorAll(".history-pill").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".history-pill").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         historyFilter = btn.dataset.filter;
         renderHistoryTable();
       });
     });
-
     historySearch.addEventListener("input", renderHistoryTable);
+
+    document.querySelectorAll(".practice-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".practice-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        practiceFilter = btn.dataset.pfilter;
+        renderPracticeGrid();
+      });
+    });
+    practiceSort.addEventListener("change", renderPracticeGrid);
+    practiceSearch.addEventListener("input", renderPracticeGrid);
 
     startBtn.addEventListener("click", () => startNewSet());
     repeatBtn.addEventListener("click", () => speakWordOnly());
@@ -1002,9 +1540,8 @@
       }
     });
     autoBtn.addEventListener("click", () => {
-      if (autoRunning) {
-        stopAuto();
-      } else {
+      if (autoRunning) stopAuto();
+      else {
         autoRunning = true;
         autoBtn.textContent = "⏹ Auto-Read: ON";
         runAutoStep();
@@ -1016,55 +1553,32 @@
       const missed = commitSessionResults();
       if (missed.length > 0) startNewSet(missed);
     });
-
     newSetBtn.addEventListener("click", () => {
       commitSessionResults();
       startNewSet();
     });
-
     backBtn.addEventListener("click", () => {
       commitSessionResults();
-      stopAuto();
-      window.speechSynthesis.cancel();
-      resultsScreen.classList.add("hidden");
-      testScreen.classList.add("hidden");
-      setupScreen.classList.remove("hidden");
-      updateDashboard();
+      switchAppMode("test");
     });
 
-    exportBtn.addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(progress, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `spelling_bee_progress_${new Date().toISOString().slice(0,10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    importInput.addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const data = JSON.parse(reader.result);
-          progress = data;
-          saveProgress();
-          updateDashboard();
-          alert("Progress imported successfully!");
-        } catch (err) {
-          alert("Invalid progress JSON file.");
-        }
-      };
-      reader.readAsText(file);
-      e.target.value = "";
-    });
+    exportBtn.addEventListener("click", exportAllJson);
+    exportBtnPractice.addEventListener("click", exportAllJson);
+    importInput.addEventListener("change", (e) => { handleImportJson(e.target.files[0]); e.target.value = ""; });
+    importInputPractice.addEventListener("change", (e) => { handleImportJson(e.target.files[0]); e.target.value = ""; });
 
     resetProgressBtn.addEventListener("click", () => {
-      if (confirm("Are you sure you want to reset all saved spelling progress?")) {
+      if (confirm("Are you sure you want to reset TEST MODE progress? (Practice progress will be kept.)")) {
         progress = {};
-        saveProgress();
+        saveTestProgress();
+        updateDashboard();
+      }
+    });
+
+    resetPracticeBtn.addEventListener("click", () => {
+      if (confirm("Are you sure you want to reset PRACTICE MODE progress? (Test progress will be kept.)")) {
+        practiceProgress = {};
+        savePracticeProgress();
         updateDashboard();
       }
     });

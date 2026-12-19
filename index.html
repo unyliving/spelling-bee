@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2026-2027 Spelling Bee Tester & Practice (v12)</title>
+  <title>2026-2027 Spelling Bee Tester & Practice (v13)</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -648,7 +648,9 @@
     let ALL_WORDS = [];
     let testRecords = loadJson(TEST_STORAGE_KEY);
     let practiceRecords = loadJson(PRACTICE_STORAGE_KEY);
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbwP7ijl6VAn-REf64-oXF_Ya5cQmdxC7fLeEUNFNj01Ih4K_go9Y0Mg0hfZ-j_VydVPqw/exec";
     let syncConfig = loadJson(SYNC_CONFIG_KEY);
+    if (!syncConfig.url) syncConfig.url = DEFAULT_GAS_URL;
     if (!syncConfig.apiKey) syncConfig.apiKey = "minetto2026";
 
     let appMode = "test";
@@ -1423,7 +1425,7 @@
     }
 
     function exportProgressJson() {
-      const payload = { version: "v12", exportedAt: new Date().toISOString(), testRecords, practiceRecords };
+      const payload = { version: "v13", exportedAt: new Date().toISOString(), testRecords, practiceRecords };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -1579,7 +1581,7 @@
     });
 
     document.getElementById("openSyncConfigBtn").addEventListener("click", () => {
-      gasUrlInput.value = syncConfig.url || "";
+      gasUrlInput.value = syncConfig.url || DEFAULT_GAS_URL;
       gasKeyInput.value = syncConfig.apiKey || "minetto2026";
       syncModal.classList.remove("hidden");
     });

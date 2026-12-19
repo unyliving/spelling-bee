@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2026-2027 Spelling Bee Tester & Practice (v11)</title>
+  <title>2026-2027 Spelling Bee Tester & Practice (v12)</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -950,7 +950,7 @@
             const loc = localStore[wid];
             const remTs = Date.parse(rem.updatedAt || 0) || 0;
             const locTs = loc ? (Date.parse(loc.updatedAt || 0) || 0) : 0;
-            if (!loc || remTs >= locTs) {
+            if (!loc || (remTs >= locTs && Array.isArray(rem.history) && rem.history.length > 0)) {
               localStore[wid] = {
                 history: Array.isArray(rem.history) ? rem.history : [],
                 updatedAt: rem.updatedAt || ""
@@ -1423,7 +1423,7 @@
     }
 
     function exportProgressJson() {
-      const payload = { version: "v11", exportedAt: new Date().toISOString(), testRecords, practiceRecords };
+      const payload = { version: "v12", exportedAt: new Date().toISOString(), testRecords, practiceRecords };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -1594,18 +1594,68 @@
     document.getElementById("pushAllToSheetsBtn").addEventListener("click", pushAllToSheets);
     syncNowBtn.addEventListener("click", () => { flushSyncQueue(); pullFromSheets(); });
 
-    document.getElementById("resetProgressBtn").addEventListener("click", () => {
-      if (!confirm("Reset local TEST progress?")) return;
-      testRecords = {};
-      saveJson(TEST_STORAGE_KEY, testRecords);
+    async function resetModeProgress(mode) {
+      const isPractice = mode === "practice";
+      const label = isPractice ? "PRACTICE" : "TEST";
+      const msg = syncConfig.url
+        ? `Reset ${label} progress in BOTH local cache and Google Sheets?`
+        : `Reset local ${label} progress?`;
+      if (!confirm(msg)) return;
+
+      const storeKey = isPractice ? PRACTICE_STORAGE_KEY : TEST_STORAGE_KEY;
+      const ids = new Set([
+        ...Object.keys(isPractice ? practiceRecords : testRecords),
+        ...ALL_WORDS.map(w => String(w.id))
+      ]);
+      const nowIso = new Date().toISOString();
+
+      if (isPractice) {
+        practiceRecords = {};
+        saveJson(storeKey, practiceRecords);
+        syncQueue.practice.clear();
+      } else {
+        testRecords = {};
+        saveJson(storeKey, testRecords);
+        syncQueue.test.clear();
+      }
       updateDashboard();
-    });
-    document.getElementById("resetPracticeBtn").addEventListener("click", () => {
-      if (!confirm("Reset local PRACTICE progress?")) return;
-      practiceRecords = {};
-      saveJson(PRACTICE_STORAGE_KEY, practiceRecords);
-      updateDashboard();
-    });
+
+      if (!syncConfig.url) return;
+
+      setSyncStatus("busy", `Resetting ${label} records in Google Sheets...`);
+      try {
+        const items = Array.from(ids).map(id => ({
+          id,
+          word_id: id,
+          history: [],
+          updatedAt: nowIso
+        }));
+        const chunkSize = 200;
+        for (let i = 0; i < items.length; i += chunkSize) {
+          const chunk = items.slice(i, i + chunkSize);
+          const res = await fetch(syncConfig.url, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              key: syncConfig.apiKey || "minetto2026",
+              mode,
+              reset: true,
+              items: chunk
+            })
+          });
+          const json = await res.json();
+          if (!json.ok) throw new Error(json.error || "Reset sync failed");
+        }
+        recordsSynced = true;
+        setSyncStatus("ok", `${label} progress reset in Sheets`);
+      } catch (err) {
+        setSyncStatus("err", `Reset sync error: ${err.message}`);
+        alert(`Local ${label} progress was cleared, but Google Sheets reset failed: ${err.message}`);
+      }
+    }
+
+    document.getElementById("resetProgressBtn").addEventListener("click", () => resetModeProgress("test"));
+    document.getElementById("resetPracticeBtn").addEventListener("click", () => resetModeProgress("practice"));
 
     (async function init() {
       await loadWordSet(false);
